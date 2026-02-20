@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DiagramaFlujo nombre="Gestion_Talento_Humano_Exito">
+
+    <ProcesoGeneral>
+        <Empresa>Grupo Éxito Colombia</Empresa>
+        <Responsable>RRHH</Responsable>
+        <Objetivo>Garantizar talento competente</Objetivo>
+        <Alcance>Desde selección hasta bienestar</Alcance>
+        <Entradas>Vacantes</Entradas>
+        <Salidas>Personal contratado</Salidas>
+        <Clientes>Todas las áreas</Clientes>
+        <Proveedores>Bolsas de empleo</Proveedores>
+        <Recursos>Software de nómina</Recursos>
+        <Controles>Rotación, Clima laboral</Controles>
+    </ProcesoGeneral>
+
+    <Flujo>
+
+        <Inicio id="1" texto="Identificación de vacante"/>
+
+        <Proceso id="2" texto="Publicar vacante en bolsas de empleo"/>
+
+        <Proceso id="3" texto="Recepción y análisis de hojas de vida"/>
+
+        <Decision id="4" texto="¿Cumple perfil requerido?">
+            <Si destino="5"/>
+            <No destino="3"/>
+        </Decision>
+
+        <Proceso id="5" texto="Entrevista y evaluación"/>
+
+        <Decision id="6" texto="¿Aprueba evaluación final?">
+            <Si destino="7"/>
+            <No destino="2"/>
+        </Decision>
+
+        <Proceso id="7" texto="Contratación e ingreso a nómina"/>
+
+        <Proceso id="8" texto="Capacitación y programa de bienestar"/>
+
+        <Proceso id="9" texto="Seguimiento (rotación y clima laboral)"/>
+
+        <Fin id="10" texto="Personal competente integrado a la organización"/>
+
+    </Flujo>
+
+    <Conexiones>
+        <Conexion desde="1" hacia="2"/>
+        <Conexion desde="2" hacia="3"/>
+        <Conexion desde="3" hacia="4"/>
+        <Conexion desde="4" hacia="5" condicion="SI"/>
+        <Conexion desde="4" hacia="3" condicion="NO"/>
+        <Conexion desde="5" hacia="6"/>
+        <Conexion desde="6" hacia="7" condicion="SI"/>
+        <Conexion desde="6" hacia="2" condicion="NO"/>
+        <Conexion desde="7" hacia="8"/>
+        <Conexion desde="8" hacia="9"/>
+        <Conexion desde="9" hacia="10"/>
+    </Conexiones>
+
+</DiagramaFlujo>
